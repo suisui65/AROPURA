@@ -1,0 +1,587 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#eaf5ff">
+  <title>アロプラｼﾞｪｸﾄ</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: "Arial", "Noto Sans JP", sans-serif;
+      color: #315675;
+      background:
+        radial-gradient(ellipse at 50% 35%, #ffffff 0%, transparent 55%),
+        linear-gradient(160deg, #d9efff, #edf7ff 55%, #c9e5fa);
+      overflow-x: hidden;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .system {
+      width: 100%;
+      max-width: 600px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: auto;
+      padding: 24px 20px 105px;
+      position: relative;
+    }
+
+    /* HEADER */
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 2px 18px;
+      border-bottom: 1px solid #b6d9ef;
+    }
+
+    .logo {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #4386b5;
+    }
+
+    .logo small {
+      display: block;
+      font-size: 9px;
+      letter-spacing: 3px;
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    .system-status {
+      font-size: 10px;
+      letter-spacing: 1px;
+      color: #6a9dbd;
+      text-align: right;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #54c9a2;
+      margin-right: 5px;
+    }
+
+    /* CLOCK */
+
+    .clock-area {
+      text-align: center;
+      padding: 30px 0 20px;
+    }
+
+    .clock-label {
+      font-size: 10px;
+      letter-spacing: 4px;
+      color: #80a9c7;
+    }
+
+    #clock {
+      font-size: clamp(54px, 15vw, 82px);
+      font-weight: 300;
+      letter-spacing: 3px;
+      color: #4c8fbd;
+      line-height: 1.2;
+      margin: 5px 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #date {
+      font-size: 13px;
+      letter-spacing: 2px;
+      color: #739cba;
+    }
+
+    /* CHARACTER */
+
+    .character-panel {
+      position: relative;
+      min-height: 320px;
+      border: 1px solid rgba(137, 190, 224, .65);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, .46);
+      box-shadow: 0 10px 35px rgba(94, 153, 193, .12);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .character-panel::before,
+    .character-panel::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border: 1px solid rgba(111, 178, 219, .2);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .character-panel::after {
+      width: 280px;
+      height: 280px;
+    }
+
+    .character-label {
+      z-index: 1;
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: #83a9c5;
+    }
+
+    .halo {
+      position: relative;
+      z-index: 1;
+      width: 100px;
+      height: 28px;
+      border: 3px solid #9ad9f7;
+      border-radius: 50%;
+      transform: rotate(-12deg);
+      box-shadow: 0 0 12px rgba(92, 193, 242, .5);
+      margin: 28px 0 5px;
+    }
+
+    .character-symbol {
+      z-index: 1;
+      font-size: 90px;
+      line-height: 1.3;
+      filter: drop-shadow(0 7px 12px rgba(85, 154, 198, .2));
+    }
+
+    #characterName {
+      z-index: 1;
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: #518bb4;
+      margin-top: 5px;
+    }
+
+    #characterMessage {
+      z-index: 1;
+      margin-top: 10px;
+      font-size: 12px;
+      color: #719ab8;
+      text-align: center;
+    }
+
+    .character-controls {
+      z-index: 2;
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .character-button {
+      border: 1px solid #b4d7ed;
+      background: rgba(255, 255, 255, .7);
+      border-radius: 20px;
+      padding: 9px 20px;
+      font-size: 11px;
+      transition: .2s;
+    }
+
+    .character-button.active {
+      background: #77bce5;
+      border-color: #77bce5;
+      color: white;
+      box-shadow: 0 3px 12px rgba(87, 164, 211, .25);
+    }
+
+    /* INFORMATION */
+
+    .section-title {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: #77a3c2;
+      margin: 25px 0 12px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .info-card {
+      background: rgba(255,255,255,.6);
+      border: 1px solid #c5e1f2;
+      border-radius: 15px;
+      padding: 15px;
+    }
+
+    .info-card small {
+      display: block;
+      font-size: 10px;
+      color: #89abc4;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .info-card strong {
+      font-size: 15px;
+      font-weight: 500;
+      color: #548bb2;
+    }
+
+    /* MENU */
+
+    .menu {
+      position: fixed;
+      z-index: 10;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(100%, 600px);
+      padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: rgba(246, 252, 255, .94);
+      backdrop-filter: blur(15px);
+      border-top: 1px solid #c4dfef;
+    }
+
+    .menu button {
+      border: none;
+      background: transparent;
+      color: #83a8c1;
+      font-size: 10px;
+      padding: 7px 0;
+    }
+
+    .menu button span {
+      display: block;
+      font-size: 20px;
+      margin-bottom: 5px;
+    }
+
+    .menu button.active {
+      color: #428dbb;
+      font-weight: bold;
+    }
+
+    /* TOAST */
+
+    #toast {
+      position: fixed;
+      bottom: 95px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #528eb5;
+      color: white;
+      padding: 11px 20px;
+      border-radius: 25px;
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s;
+      z-index: 20;
+      white-space: nowrap;
+    }
+
+    #toast.show {
+      opacity: 1;
+    }
+
+    @media (max-width: 360px) {
+      .system {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .character-panel {
+        min-height: 290px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="system">
+
+    <header class="header">
+      <div class="logo">
+        AROPLA PROJECT
+        <small>SCHALE MOBILE SYSTEM</small>
+      </div>
+
+      <div class="system-status">
+        <span class="status-dot"></span>
+        SYSTEM ONLINE
+      </div>
+    </header>
+
+    <section class="clock-area">
+      <div class="clock-label">CURRENT TIME</div>
+      <div id="clock">00:00</div>
+      <div id="date">LOADING...</div>
+    </section>
+
+    <section class="character-panel">
+
+      <div class="character-label">
+        SCHALE CHARACTER SYSTEM
+      </div>
+
+      <div class="halo"></div>
+
+      <div class="character-symbol" id="characterSymbol">
+        ✧
+      </div>
+
+      <div id="characterName">アロナ</div>
+
+      <div id="characterMessage">
+        先生、おかえりなさい！
+      </div>
+
+      <div class="character-controls">
+        <button class="character-button active"
+          onclick="selectCharacter('arona')">
+          ARONA
+        </button>
+
+        <button class="character-button"
+          onclick="selectCharacter('plana')">
+          PLANA
+        </button>
+      </div>
+
+    </section>
+
+    <div class="section-title">
+      SYSTEM INFORMATION
+    </div>
+
+    <section class="info-grid">
+
+      <div class="info-card">
+        <small>WEATHER</small>
+        <strong id="weather">未接続</strong>
+      </div>
+
+      <div class="info-card">
+        <small>BATTERY</small>
+        <strong id="battery">取得準備中</strong>
+      </div>
+
+      <div class="info-card">
+        <small>CHARACTER</small>
+        <strong id="currentMode">ARONA</strong>
+      </div>
+
+      <div class="info-card">
+        <small>SYSTEM VERSION</small>
+        <strong>Ver. 0.1.0</strong>
+      </div>
+
+    </section>
+
+    <div class="section-title">
+      SCHALE MOBILE INTERFACE
+    </div>
+
+    <section class="info-card">
+      <small>WELCOME MESSAGE</small>
+      <strong>ようこそ、先生。</strong>
+      <p style="font-size:11px;color:#82a8c2;margin-top:8px;">
+        AroPla Project の初期システムが起動しました。
+      </p>
+    </section>
+
+  </main>
+
+  <nav class="menu">
+
+    <button class="active" onclick="openMenu('home',this)">
+      <span>⌂</span>
+      HOME
+    </button>
+
+    <button onclick="openMenu('character',this)">
+      <span>♙</span>
+      CHARACTER
+    </button>
+
+    <button onclick="openMenu('music',this)">
+      <span>♫</span>
+      MUSIC
+    </button>
+
+    <button onclick="openMenu('settings',this)">
+      <span>⚙</span>
+      SETTINGS
+    </button>
+
+  </nav>
+
+  <div id="toast">SYSTEM MESSAGE</div>
+
+  <script>
+
+    // CLOCK SYSTEM
+
+    function updateClock() {
+      const now = new Date();
+
+      document.getElementById("clock").textContent =
+        now.toLocaleTimeString("ja-JP", {
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false
+        });
+
+      document.getElementById("date").textContent =
+        now.toLocaleDateString("ja-JP", {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+          weekday: "long"
+        });
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+
+
+    // CHARACTER SYSTEM
+
+    const characters = {
+      arona: {
+        name: "アロナ",
+        symbol: "✧",
+        message: "先生、おかえりなさい！",
+        mode: "ARONA"
+      },
+
+      plana: {
+        name: "プラナ",
+        symbol: "◇",
+        message: "先生。お待ちしていました。",
+        mode: "PLANA"
+      }
+    };
+
+    function selectCharacter(id) {
+      const character = characters[id];
+
+      if (!character) return;
+
+      document.getElementById("characterName").textContent =
+        character.name;
+
+      document.getElementById("characterSymbol").textContent =
+        character.symbol;
+
+      document.getElementById("characterMessage").textContent =
+        character.message;
+
+      document.getElementById("currentMode").textContent =
+        character.mode;
+
+      document.querySelectorAll(".character-button").forEach(button => {
+        button.classList.remove("active");
+      });
+
+      const buttons = document.querySelectorAll(".character-button");
+
+      buttons[id === "arona" ? 0 : 1].classList.add("active");
+
+      localStorage.setItem("aropla-character", id);
+    }
+
+
+    // SAVE DATA
+
+    const savedCharacter =
+      localStorage.getItem("aropla-character");
+
+    if (savedCharacter && characters[savedCharacter]) {
+      selectCharacter(savedCharacter);
+    }
+
+
+    // MENU SYSTEM
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+
+      toast.textContent = message;
+      toast.classList.add("show");
+
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2000);
+    }
+
+    function openMenu(name, button) {
+
+      document.querySelectorAll(".menu button").forEach(item => {
+        item.classList.remove("active");
+      });
+
+      button.classList.add("active");
+
+      const messages = {
+        home: "ホーム画面を表示しています",
+        character: "キャラクターシステムは開発中です",
+        music: "音楽システムは開発中です",
+        settings: "設定システムは開発中です"
+      };
+
+      showToast(messages[name]);
+    }
+
+
+    // BATTERY INFORMATION
+
+    if ("getBattery" in navigator) {
+      navigator.getBattery().then(battery => {
+
+        function updateBattery() {
+          const percent = Math.round(battery.level * 100);
+
+          document.getElementById("battery").textContent =
+            percent + "%";
+        }
+
+        updateBattery();
+
+        battery.addEventListener("levelchange", updateBattery);
+        battery.addEventListener("chargingchange", updateBattery);
+
+      }).catch(() => {
+        document.getElementById("battery").textContent = "取得不可";
+      });
+
+    } else {
+      document.getElementById("battery").textContent = "非対応";
+    }
+
+  </script>
+
+</body>
+</html>
