@@ -18,7 +18,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid
 <body>
 <div class="app">
 <header class="topbar">
-  <div><div class="brand">AROPURA <span class="version">SYSTEM PROJECT</span></div><div class="version">VER.0.5.1 · DUAL CHARACTER SYSTEM</div></div>
+  <div><div class="brand">AROPURA <span class="version">SYSTEM PROJECT</span></div><div class="version">VER.0.5.1a · INTERACTION REPAIR</div></div>
   <div class="statuspill" id="connectionStatus">● LOCAL MODE</div>
 </header>
 
@@ -50,14 +50,14 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid
 <section class="view active" id="view-home">
   <div class="grid">
     <div class="tile"><h3>今日のひとこと</h3><p id="dailyLine">アロナとプラナが先生を待っています。</p><div class="row"><button onclick="talkToCharacters()">お話しする</button><button onclick="navigate('memory')">思い出を見る</button></div></div>
-    <div class="tile"><h3>クイックアクション</h3><div class="row"><button onclick="navigate('characters')"
-                                                           >キャラクター</button><button onclick="navigate('room')">お部屋</button><button onclick="navigate('settings')">設定</button></div><p class="sub">アプリ内の操作のみ実行します。端末機能の変更やアプリ起動は行いません。</p></div>
+    <div class="tile"><h3>クイックアクション</h3><div class="row"><button onclick="navigate('characters')">キャラクター</button><button onclick="navigate('room')">お部屋</button><button onclick="navigate('settings')">設定</button></div><p class="sub">アプリ内の操作のみ実行します。端末機能の変更やアプリ起動は行いません。</p></div>
   </div>
   <div class="panel" style="margin-top:12px"><h2 class="section-title">RECENT ACTIVITY</h2><div class="log" id="activityLog">AROPURA Ver.0.5.1 を起動しました。</div></div>
 </section>
 
 <section class="view" id="view-characters">
-  <h2 class="section-title">CHARACTER PROFILES</h2>
+  <h2 class="section-title">CHARACTER PROFI
+    LES</h2>
   <div class="grid">
     <div class="tile"><div class="row"><div class="avatar">🌸</div><div><h3>アロナ / ARONA</h3><span class="tag">個別プロフィール</span></div></div><p class="sub">明るく好奇心旺盛。先生との会話や出来事を大切にする。</p><label class="sub">現在の気分</label><select class="field" id="aronaEmotion"><option>HAPPY</option><option>CURIOUS</option><option>EXCITED</option><option>SHY</option><option>SAD</option><option>TIRED</option></select><label class="sub">信頼度</label><input class="field" id="aronaTrust" type="range" min="0" max="100" value="50"><div class="sub" id="aronaTrustLabel">50 / 100</div><label class="sub">先生へのメモ</label><textarea class="field" id="aronaNote" placeholder="アロナのプロフィールメモ"></textarea></div>
     <div class="tile"><div class="row"><div class="avatar plana">❄️</div><div><h3>プラナ / PLANA</h3><span class="tag">個別プロフィール</span></div></div><p class="sub">冷静で分析的。必要なときに的確な提案をする。</p><label class="sub">現在の気分</label><select class="field" id="planaEmotion"><option>CALM</option><option>CURIOUS</option><option>HAPPY</option><option>SHY</option><option>SAD</option><option>TIRED</option></select><label class="sub">信頼度</label><input class="field" id="planaTrust" type="range" min="0" max="100" value="50"><div class="sub" id="planaTrustLabel">50 / 100</div><label class="sub">先生へのメモ</label><textarea class="field" id="planaNote" placeholder="プラナのプロフィールメモ"></textarea></div>
@@ -104,15 +104,14 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid
   <div class="grid">
     <div class="tile"><h3>自律行動</h3><label><input type="checkbox" id="autonomyEnabled" checked> キャラクターの自発行動を有効にする</label><p class="sub">アプリを開いている間、時間・感情・記憶を参考にアプリ内で行動します。</p><label class="sub">行動頻度</label><select class="field" id="autonomyFrequency"><option value="low">控えめ</option><option value="normal" selected>標準</option><option value="high">活発</option></select></div>
     <div class="tile"><h3>AI接続</h3><div class="tag">LOCAL MODE / CLOUD NOT CONNECTED</div><p class="sub">現在は端末内のローカル処理で動作します。クラウドAI接続には安全なバックエンドとAPI設定が必要です。APIキーをHTMLに直接書かないでください。</p></div>
-    <div class="tile"><h3>キャラクター表示</h3><select class="field" id="displayMode"><option>FULL</option><option>COMPACT</option><option>FLOAT</option><option>HIDE</option></select><label class="sub">表示モード</label><select class="field" id="characterMode"><option value="AUTO">AUTO</option><option value="2D">2D</o
-                                                                                                                                                                                                                                                                                                                 ption><option value="LIVE2D STYLE">LIVE2D STYLE</option><option value="3D">3D</option></select><p class="sub">現段階は表示切替とプレースホルダー。Live2D・3Dには対応モデルが必要です。</p></div>
+    <div class="tile"><h3>キャラクター表示</h3><select class="field" id="displayMode"><option>FULL</option><option>COMPACT</option><option>FLOAT</option><option>HIDE</option></select><label class="sub">表示モード</label><select class="field" id="characterMode"><option value="AUTO">AUTO</option><option value="2D">2D</option><option value="LIVE2D STYLE">LIVE2D STYLE</option><option value="3D">3D</option></select><p class="sub">現段階は表示切替とプレースホルダー。Live2D・3Dには対応モデルが必要です。</p></div>
     <div class="tile"><h3>会話・音声</h3><label><input type="checkbox" id="voiceOutput"> 音声出力を許可</label><br><label><input type="checkbox" id="micEnabled"> マイク会話を許可</label><p class="sub">音声・マイク機能は対応環境とユーザー許可が必要。現段階では設定項目のみ。</p></div>
   </div>
   <div class="row" style="margin-top:12px"><button class="primary" onclick="saveSettings()">設定を保存</button><button onclick="resetApp()" class="danger">ローカルデータを初期化</button></div>
   <p class="sub">初期化すると、このブラウザに保存されたプロフィール・記憶・設定が消去されます。先にバックアップしてください。</p>
 </section>
 </main>
-<div class="footer">AROPURA PROJECT · Ver.0.5.1 · LOCAL WEB BUILD</div>
+<div class="footer">AROPURA PROJECT · Ver.0.5.1a · INTERACTION REPAIR</div>
 </div>
 
 <script>
@@ -145,8 +144,7 @@ function toggleProtected(id){const m=state.memories.find(x=>x.id===id);if(m){m.p
 function deleteMemory(id){const m=state.memories.find(x=>x.id===id);if(!m)return;if(m.protected){if(!confirm("保護された記憶です。本当に保護を解除して削除しますか？"))return}else if(!confirm("この記憶を削除しますか？"))return;state.memories=state.memories.filter(x=>x.id!==id);logActivity("記憶を削除しました");persist()}
 function renderMemories(){const host=document.getElementById("memoryList");host.innerHTML=state.memories.length?state.memories.map(m=>`<article class="item"><div class="row"><strong>${escapeHTML(m.title)}</strong><span class="tag">${m.owner==="SHARED"?"共有":m.owner==="ARONA"?"アロナ":"プラナ"}</span><span class="spacer"></span>${m.protected?"<span class='tag'>保護中</span>":""}</div><small>${new Date(m.createdAt).toLocaleString("ja-JP")}</small><p>${escapeHTML(m.body).replace(/\n/g,"<br>")}</p><div class="row" style="margin-top:8px"><button onclick="toggleProtected('${m.id}')">${m.protected?"保護解除":"保護する"}</button><button class="danger" onclick="deleteMemory('${m.id}')">削除</button></div></article>`).join(""):"<div class='item sub'>まだ記憶はありません。最初の思い出を保存してみましょう。</div>"}
 function addNotification(who,message,type="CHARACTER"){if(!state.settings.notify||state.settings.quiet)return;state.notifications.unshift({who,message,type,time:new Date().toISOString(),read:false});state.notifications=state.notifications.slice(0,50);renderNotifications()}
-function re
-  nderNotifications(){const host=document.getElementById("notificationList");host.innerHTML=state.notifications.length?state.notifications.map(n=>`<div class="item"><div class="row"><strong>${escapeHTML(n.who)}</strong><span class="tag">${escapeHTML(n.type)}</span><span class="spacer"></span><small>${new Date(n.time).toLocaleString("ja-JP")}</small></div><p>${escapeHTML(n.message)}</p></div>`).join(""):"<div class='item sub'>通知はまだありません。</div>"}
+function renderNotifications(){const host=document.getElementById("notificationList");host.innerHTML=state.notifications.length?state.notifications.map(n=>`<div class="item"><div class="row"><strong>${escapeHTML(n.who)}</strong><span class="tag">${escapeHTML(n.type)}</span><span class="spacer"></span><small>${new Date(n.time).toLocaleString("ja-JP")}</small></div><p>${escapeHTML(n.message)}</p></div>`).join(""):"<div class='item sub'>通知はまだありません。</div>"}
 function talkToCharacters(){const lines=["アロナ：先生、今日はどんなことを一緒にしましょう？","プラナ：先生の作業を確認しました。必要であれば補助します。","アロナ：プラナちゃん、先生に何か提案しようよ！","プラナ：……提案内容を整理してからにしましょう。"];const line=lines[Math.floor(Math.random()*lines.length)];document.getElementById("dailyLine").textContent=line;state.lastAction="先生と会話しました";logActivity(line);addNotification("AROPURA",line);persist()}
 function autonomousStep(){if(!state.settings.autonomy||document.hidden)return;const now=new Date(),hour=now.getHours();let message="";if(hour>=6&&hour<11)message="アロナ：おはようございます！今日もよろしくお願いします！";else if(hour>=11&&hour<17)message="プラナ：作業の合間に休憩を取ることも大切です。";else if(hour>=17&&hour<22)message="アロナ：今日も一日お疲れさまでした！";else message="プラナ：夜間です。静かに待機します。";state.lastAction=message;document.getElementById("currentActivity").textContent=message;document.getElementById("autonomyState").textContent="活動中";if(state.settings.autonomyFrequency==="high"&&Math.random()<.18)addNotification("ARONA",message);renderAll()}
 function dualDiscussion(){const a=state.profiles.ARONA.emotion,p=state.profiles.PLANA.emotion;const message=(a==="EXCITED"||a==="HAPPY")?"アロナ：先生に楽しいことを提案したいです！\nプラナ：賛成です。先生の状況を見て、適切なタイミングで提案しましょう。":"プラナ：現在の状況を整理します。\nアロナ：うん！ふたりで先生のお手伝いをしよう！";document.getElementById("dailyLine").textContent=message;state.lastAction="ふたりで相談しました";logActivity("アロナとプラナが相談しました");addNotification("JOINT",message);persist()}
@@ -163,7 +161,48 @@ document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",(
 function renderAll(){const a=state.profiles.ARONA,p=state.profiles.PLANA;document.getElementById("aronaMood").textContent=a.emotion;document.getElementById("planaMood").textContent=p.emotion;document.getElementById("memoryCount").textContent=state.memories.length+" 件";document.getElementById("statusMemoryCount").textContent=state.memories.length;document.getElementById("aronaTrustValue").textContent=a.trust+"%";document.getElementById("planaTrustValue").textContent=p.trust+"%";document.getElementById("aronaTrustBar").style.width=a.trust+"%";document.getElementById("planaTrustBar").style.width=p.trust+"%";document.getElementById("statusAronaEmotion").textContent=a.emotion;document.getElementById("statusPlanaEmotion").textContent=p.emotion;document.getElementById("currentActivity").textContent=state.lastAction;document.getElementById("autonomyState").textContent=state.settings.autonomy?"待機・自律行動ON":"停止中";renderMemories();renderNotifications();document.getElementById("activityLog").innerHTML=state.activity.map(x=>`<div>［${escapeHTML(x.time)}］ ${escapeHTML(x.message)}</div>`).join("")||"AROPURA Ver.0.5.1 を起動しました。"}
 function updateClock(){const now=new Date();document.getElementById("clock").textContent=now.toLocaleTimeString("ja-JP",{hour:"2-digit",minute:"2-digit"});document.getElementById("date").textContent=now.toLocaleDateString("ja-JP",{year:"numeric",month:"long",day:"numeric",weekday:"long"})}
 function init(){bindProfileInputs();bindSettings();renderAll();updateClock();setInterval(updateClock,1000);setInterval(autonomousStep,60000);document.getElementById("connectionStatus").textContent=navigator.onLine?"● LOCAL MODE · ONLINE":"● LOCAL MODE · OFFLINE";window.addEventListener("online",()=>document.getElementById("connectionStatus").textContent="● LOCAL MODE · ONLINE");window.addEventListener("offline",()=>document.getElementById("connectionStatus").textContent="● LOCAL MODE · OFFLINE");switchCharacter("ARONA");logActivity("AROPURA Ver.0.5.1 を起動しました")}
-init();
+// Expose handlers explicitly for inline controls on mobile browsers.
+Object.assign(window, {
+  switchCharacter, saveProfiles, addMemory, toggleProtected, deleteMemory,
+  talkToCharacters, dualDiscussion, autonomousStep, roomAction, saveSettings,
+  exportBackup, importBackup, resetApp, navigate
+});
+
+// A visible diagnostic panel makes startup failures easier to identify.
+function showDiagnostic(message) {
+  let panel = document.getElementById("aropuraDiagnostic");
+  if (!panel) {
+    panel = document.createElement("div");
+    panel.id = "aropuraDiagnostic";
+    panel.style.cssText = "position:fixed;z-index:99999;left:12px;right:12px;bottom:12px;background:#fff0f0;color:#7b1d1d;border:2px solid #d66;padding:12px;border-radius:12px;font:14px/1.5 sans-serif;max-height:35vh;overflow:auto;box-shadow:0 5px 24px #0003";
+    document.body.appendChild(panel);
+  }
+  panel.textContent = "AROPURA 起動エラー: " + String(message);
+}
+window.addEventListener("error", event => showDiagnostic(event.message || "不明なJavaScriptエラー"));
+window.addEventListener("unhandledrejection", event => showDiagnostic(event.reason?.message || event.reason || "非同期処理エラー"));
+
+function bootAROPURA() {
+  try {
+    init();
+    // Delegate navigation taps as a fallback for browsers with inline-handler quirks.
+    document.addEventListener("click", event => {
+      const button = event.target.closest(".nav button[data-view]");
+      if (button) navigate(button.dataset.view);
+    });
+    document.documentElement.dataset.aropuraReady = "true";
+  } catch (error) {
+    console.error("AROPURA startup failed", error);
+    showDiagnostic(error?.stack || error?.message || error);
+  }
+}
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", bootAROPURA, { once: true });
+} else {
+  bootAROPURA();
+}
 </script>
 </body>
 </html>
+
+      
